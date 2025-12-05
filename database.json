@@ -1,0 +1,18 @@
+{
+  "dev": {
+    "driver": "pg",
+    "host": "localhost",
+    "port": 5432,
+    "database": "store_dev",
+    "user": "postgres",
+      "password": "password1234"
+  },
+  "test": {
+    "driver": "pg",
+    "host": "localhost",
+    "port": 5432,
+    "database": "store_test",
+    "user": "postgres",
+      "password": "password1234"
+  }
+}

@@ -1,0 +1,58 @@
+version: '3.9'
+
+services:
+  # PostgreSQL Database Service
+  postgres:
+    image: postgres:14-alpine
+    container_name: store_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password1234
+      POSTGRES_DB: store_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - store_network
+
+  # Node.js API Service (Optional - can run locally)
+  # Uncomment to run API in Docker too
+  # api:
+  #   build: .
+  #   container_name: store_api
+  #   environment:
+  #     ENV: dev
+  #     POSTGRES_HOST: postgres
+  #     POSTGRES_DB: store_dev
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: password1234
+  #     POSTGRES_TEST_DB: store_test
+  #     POSTGRES_PORT: 5432
+  #     JWT_SECRET: your-secret-key-here
+  #     BCRYPT_PASSWORD: your-secret-pepper
+  #     SALT_ROUNDS: 10
+  #   ports:
+  #     - "3000:3000"
+  #   volumes:
+  #     - .:/app
+  #     - /app/node_modules
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #   command: npm run dev
+  #   networks:
+  #     - store_network
+
+volumes:
+  postgres_data:
+
+networks:
+  store_network:
+    driver: bridge
+
